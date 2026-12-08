@@ -15,3 +15,9 @@ ${AnsiColor.CYAN}
 ${AnsiColor.YELLOW}
  Welcome to Spring Boot Training
 ${AnsiColor.DEFAULT}
+
+
+<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-web</artifactId>
+		</dependency>
