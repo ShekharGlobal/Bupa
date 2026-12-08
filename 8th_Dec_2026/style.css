@@ -1,0 +1,100 @@
+* {
+	box-sizing: border-box;
+}
+
+body {
+	font-family: Arial, sans-serif;
+	background: #eeedf9;
+	color: #23243b;
+	margin: 0;
+	padding: 36px 16px;
+}
+
+.card {
+	background: white;
+	max-width: 520px;
+	margin: auto;
+	padding: 32px;
+	border-radius: 18px;
+	box-shadow: 0 12px 32px #30266a1a;
+}
+
+.eyebrow {
+	font-size: 12px;
+	font-weight: bold;
+	letter-spacing: 2px;
+	color: #6651b5;
+}
+
+h1 {
+	font-size: 28px;
+	margin: 12px 0;
+}
+
+label {
+	display: block;
+	font-weight: bold;
+	margin: 20px 0 8px;
+}
+
+input {
+	width: 100%;
+	padding: 12px;
+	border: 1px solid #bdb9d3;
+	border-radius: 7px;
+	font-size: 16px;
+}
+
+button, .button {
+	display: block;
+	width: 100%;
+	padding: 14px;
+	margin-top: 24px;
+	background: #5140a5;
+	color: white;
+	border: 0;
+	border-radius: 8px;
+	font-size: 16px;
+	text-align: center;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.error {
+	display: block;
+	color: #ac2533;
+	margin-top: 5px;
+	font-size: 14px;
+}
+
+.hint {
+	font-size: 13px;
+	color: #625d74;
+	margin-top: 22px;
+}
+
+dl {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 15px;
+}
+
+dd {
+	margin: 0;
+	text-align: right;
+	overflow-wrap: anywhere;
+}
+
+.total {
+	background: #efedf9;
+	padding: 18px;
+	border-radius: 10px;
+}
+
+.total strong {
+	display: block;
+	font-size: 32px;
+	margin-top: 8px;
+	overflow-wrap: anywhere;
+	color: #40318e;
+}
