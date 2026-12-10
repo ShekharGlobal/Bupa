@@ -1,0 +1,37 @@
+# =========================
+# Server Configuration
+# =========================
+server.port=9090
+
+# =========================
+# Application Info
+# =========================
+spring.application.name=api-gateway
+
+# =========================
+# Eureka Client
+# =========================
+eureka.client.serviceUrl.defaultZone=http://localhost:8761/eureka
+eureka.instance.prefer-ip-address=true
+
+# =========================
+# Gateway Discovery Locator
+# =========================
+spring.cloud.gateway.discovery.locator.enabled=true
+spring.cloud.gateway.discovery.locator.lower-case-service-id=true
+
+# =========================
+# Gateway Routes
+# =========================
+#eureka.client.service-url.defaultZone=http://localhost:8761/eureka
+spring.cloud.gateway.routes[0].id=account-service
+spring.cloud.gateway.routes[0].uri=lb://courese-service
+spring.cloud.gateway.routes[0].predicates[0]=Path=/accounts/**
+
+spring.cloud.gateway.routes[1].id=loan-service
+spring.cloud.gateway.routes[1].uri=lb://student-service
+spring.cloud.gateway.routes[1].predicates[0]=Path=/loans/**
+
+spring.cloud.compatibility-verifier.enabled=false
+
+eureka.instance.hostname=localhost
