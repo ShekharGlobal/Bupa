@@ -1,0 +1,50 @@
+Base URL: http://localhost:2027
+
+Method	Endpoint	Auth
+POST		Public
+POST	/api/auth/login	Public
+GET	/api/users/me	Bearer token
+GET	/api/users/welcome	Bearer token
+1. Register: POST /api/auth/register
+
+Request:/api/auth/register
+
+json
+{
+  "name": "shek",
+  "email": "shek@gmail.com",
+  "password": "shek@123"
+}
+
+Response 200:
+
+json
+{
+  "token": "eyJhbGciOiJIUzI1NiJ9...",
+  "message": "Registration successful"
+}
+
+Errors:
+
+409: {"error": "Email already registered"}
+400: {"error": "Invalid request data"} (blank field or bad email)
+2. Login: POST /api/auth/login
+
+Request:
+
+json
+{
+  "email": "amitt3@gmail.com",
+  "password": "Amitt@123"
+}
+
+Response 200:
+
+json
+{
+  "token": "eyJhbGciOiJIUzI1NiJ9...",
+  "message": "Login successful"
+}
+
+
+eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJzaGVrQGdtYWlsLmNvbSIsImlhdCI6MTc5Njk2MDI1MywiZXhwIjoxNzk3MDQ2NjUzfQ.7OfiWcqxqyJn6OeZPnwOFC9jA03D8jX4uwMfytJE3x8
