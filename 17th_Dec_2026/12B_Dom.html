@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DOM Recap Example</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 30px auto; }
+    button { margin: 4px 4px 4px 0; padding: 6px 10px; }
+    #output { margin-top: 15px; padding: 10px; border: 1px solid #0070c0; min-height: 40px; }
+  </style>
+</head>
+<body>
+
+  <h2>DOM Recap Demo</h2>
+
+  <!-- Paragraphs: used for getElementsByTagName -->
+  <p>First paragraph</p>
+  <p>Second paragraph</p>
+
+  <!-- Radio group: used for getElementsByName -->
+  <p>Favourite language:</p>
+  <input type="radio" name="lang" value="JavaScript"> JavaScript
+  <input type="radio" name="lang" value="Python"> Python
+  <input type="radio" name="lang" value="Java"> Java
+
+  <!-- Text box: used for getElementById + value -->
+  <p>Your name: <input type="text" id="username"></p>
+
+  <div>
+    <button onclick="byTagName()">1. getElementsByTagName</button>
+    <button onclick="byName()">2. getElementsByName</button>
+    <button onclick="byId()">3 & 4. getElementById + value</button>
+    <button onclick="useInner()">5. innerText / innerHTML</button>
+  </div>
+
+  <div id="output">Output appears here...</div>
+
+  <script>
+    // 1. getElementsByTagName: collection of same-type elements
+    function byTagName() {
+      var paras = document.getElementsByTagName("p");
+      document.getElementById("output").innerText =
+        "Number of <p> tags: " + paras.length;
+    }
+
+    // 2. getElementsByName: collection with the same name, iterate to access each
+    function byName() {
+      var radios = document.getElementsByName("lang");
+      var chosen = "none";
+      for (var i = 0; i < radios.length; i++) {
+        if (radios[i].checked) {
+          chosen = radios[i].value;
+        }
+      }
+      document.getElementById("output").innerText = "Selected: " + chosen;
+    }
+
+    // 3 & 4. getElementById to reach one element, value to read/set it
+    function byId() {
+      var box = document.getElementById("username");
+      var name = box.value;                 // read
+      box.value = name.toUpperCase();       // set
+      document.getElementById("output").innerText = "Hello, " + name + "!";
+    }
+
+    // 5. innerText sets plain text, innerHTML parses HTML tags
+    function useInner() {
+      var out = document.getElementById("output");
+      out.innerText = "<b>Bold?</b> (innerText shows tags as plain text)";
+      setTimeout(function () {
+        out.innerHTML = "<b>Bold!</b> (innerHTML renders the tags)";
+      }, 1500);
+    }
+  </script>
+
+</body>
+</html>
